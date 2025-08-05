@@ -11,13 +11,14 @@ import (
 
 func main(){
 
-	db,err := gorm.Open(sqlite.Open("test.db"),&gorm.Config{})
+	db,err := gorm.Open(sqlite.Open("contact.db"),&gorm.Config{})
 	if err != nil {
 		panic("fail connetct to sqllite")
 	}
 
 	db.AutoMigrate(&models.Contact{})
 	models.DB=db
+	models.SeedContactData()
 	router := routes.RegisterRoutes()
 
 	http.ListenAndServe(":8080",router)

@@ -78,7 +78,10 @@ func CreateContact(w http.ResponseWriter, r *http.Request) {
     }
 
     w.WriteHeader(http.StatusCreated)
-    json.NewEncoder(w).Encode(contact)
+    json.NewEncoder(w).Encode(map[string]interface{}{
+    "message": "Contact created",
+    "data": contact,
+})
 }
 
 func GetContactByID(w http.ResponseWriter, r *http.Request) {
@@ -150,7 +153,10 @@ func UpdateContact(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.WriteHeader(http.StatusOK)
-	json.NewEncoder(w).Encode(updatedData)
+	json.NewEncoder(w).Encode(map[string]interface{}{
+    "message": "Contact updated",
+    "data": updatedData,
+})
 }
 
 func DeleteContact(w http.ResponseWriter, r *http.Request) {
